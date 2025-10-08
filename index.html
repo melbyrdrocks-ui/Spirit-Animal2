@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Does Your Spirit Animal Like to Drink?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .progress-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #7c3aed;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+            transition: width 0.5s ease;
+        }
+
+        .question {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 100%);
+            border: 2px solid #e9d5ff;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #1f2937;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover {
+            background: linear-gradient(135deg, #f3e8ff 0%, #fbcfe8 100%);
+            border-color: #a78bfa;
+            transform: translateX(5px);
+        }
+
+        .arrow {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .option-btn:hover .arrow {
+            opacity: 1;
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .sparkle {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+
+        .combined-result {
+            background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .animal-section {
+            margin-bottom: 25px;
+        }
+
+        .animal-emoji {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+
+        .animal-name {
+            font-size: 36px;
+            font-weight: bold;
+            color: #7c3aed;
+            margin-bottom: 10px;
+        }
+
+        .animal-traits {
+            font-size: 18px;
+            font-weight: 600;
+            color: #6b21a8;
+            margin-bottom: 15px;
+        }
+
+        .animal-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d1d5db, transparent);
+        }
+
+        .divider-text {
+            padding: 0 15px;
+            font-size: 20px;
+            color: #9ca3af;
+        }
+
+        .coffee-section {
+            margin-top: 25px;
+        }
+
+        .coffee-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .coffee-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ea580c;
+            margin-bottom: 10px;
+        }
+
+        .coffee-traits {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c2410c;
+            margin-bottom: 15px;
+        }
+
+        .coffee-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .combination-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 3px solid #fbbf24;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .combination-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #92400e;
+            line-height: 1.5;
+        }
+
+        .reset-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .back-btn {
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #d1d5db;
+            border-radius: 15px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+
+            .option-btn {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .animal-emoji {
+                font-size: 60px;
+            }
+
+            .animal-name {
+                font-size: 28px;
+            }
+
+            .coffee-name {
+                font-size: 24px;
+            }
+
+            .combination-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="quiz-container">
+            <div class="header">
+                <div class="progress-container">
+                    <h1 class="title">What Does Your Spirit Animal Like to Drink?</h1>
+                    <span class="progress-text"><span id="current-q">1</span> / 10</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <button class="back-btn" id="back-btn" onclick="goBack()">
+                    <span>←</span>
+                    <span>Back</span>
+                </button>
+                <h2 class="question" id="question-text"></h2>
+                <div class="options" id="options-container"></div>
+            </div>
+        </div>
+
+        <div id="result-container" class="result-container hidden">
+            <div class="sparkle">✨</div>
+            <h2 class="result-title">Your Perfect Match!</h2>
+            
+            <div class="combination-box">
+                <p class="combination-text">
+                    You are <span id="combo-animal"></span> who loves <span id="combo-coffee"></span>! ☕🐾
+                </p>
+            </div>
+
+            <div class="combined-result">
+                <div class="animal-section">
+                    <div class="animal-emoji" id="animal-emoji"></div>
+                    <h3 class="animal-name" id="animal-name"></h3>
+                    <p class="animal-traits" id="animal-traits"></p>
+                    <p class="animal-description" id="animal-description"></p>
+                </div>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">☕</div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="coffee-section">
+                    <div class="coffee-emoji" id="coffee-emoji"></div>
+                    <h3 class="coffee-name" id="coffee-name"></h3>
+                    <p class="coffee-traits" id="coffee-traits"></p>
+                    <p class="coffee-description" id="coffee-description"></p>
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetQuiz()">
+                <span>🔄</span>
+                <span>Start Over</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "When do you have the most energy?",
+                options: [
+                    { text: "Early morning", points: { animal: { eagle: 2, owl: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Late morning", points: { animal: { dog: 2, elephant: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "Afternoon", points: { animal: { cat: 2, panda: 1 }, coffee: { greentea: 2, latte: 1 } } },
+                    { text: "Night time", points: { animal: { owl: 2, fox: 1 }, coffee: { bubbletea: 2, greentea: 1 } } }
+                ]
+            },
+            {
+                question: "How do you like to work?",
+                options: [
+                    { text: "Fast", points: { animal: { tiger: 2, eagle: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Slow and careful", points: { animal: { elephant: 2, owl: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "Creative", points: { animal: { butterfly: 2, fox: 1 }, coffee: { bubbletea: 2, matcha: 1 } } },
+                    { text: "Calm and easy", points: { animal: { panda: 2, cat: 1 }, coffee: { greentea: 2, matcha: 1 } } }
+                ]
+            },
+            {
+                question: "What do you do on the weekend?",
+                options: [
+                    { text: "Stay home and rest", points: { animal: { cat: 2, panda: 1 }, coffee: { greentea: 2, latte: 1 } } },
+                    { text: "Meet friends", points: { animal: { dog: 2, dolphin: 1 }, coffee: { bubbletea: 2, cappuccino: 1 } } },
+                    { text: "Try new things", points: { animal: { eagle: 2, tiger: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Help people", points: { animal: { dog: 2, elephant: 1 }, coffee: { latte: 2, cappuccino: 1 } } }
+                ]
+            },
+            {
+                question: "How do you solve problems?",
+                options: [
+                    { text: "Think first", points: { animal: { owl: 2, elephant: 1 }, coffee: { cappuccino: 2, greentea: 1 } } },
+                    { text: "Ask friends", points: { animal: { dog: 2, dolphin: 1 }, coffee: { latte: 2, bubbletea: 1 } } },
+                    { text: "Do it quickly", points: { animal: { tiger: 2, eagle: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Find new ways", points: { animal: { fox: 2, butterfly: 1 }, coffee: { bubbletea: 2, matcha: 1 } } }
+                ]
+            },
+            {
+                question: "What drink do you like?",
+                options: [
+                    { text: "Strong", points: { animal: { tiger: 2, eagle: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Sweet", points: { animal: { butterfly: 2, dolphin: 1 }, coffee: { bubbletea: 2, matcha: 1 } } },
+                    { text: "Smooth", points: { animal: { dog: 2, panda: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "Light and healthy", points: { animal: { cat: 2, owl: 1 }, coffee: { greentea: 2, matcha: 1 } } }
+                ]
+            },
+            {
+                question: "What is most important to you?",
+                options: [
+                    { text: "Family and friends", points: { animal: { elephant: 2, dog: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "Freedom", points: { animal: { eagle: 2, butterfly: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Peace and happy", points: { animal: { panda: 2, cat: 1 }, coffee: { greentea: 2, matcha: 1 } } },
+                    { text: "Success", points: { animal: { tiger: 2, owl: 1 }, coffee: { vietnamese: 2, espresso: 1 } } }
+                ]
+            },
+            {
+                question: "How do you work with a team?",
+                options: [
+                    { text: "I lead", points: { animal: { tiger: 2, eagle: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "I help everyone", points: { animal: { dog: 2, elephant: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "I share ideas", points: { animal: { fox: 2, butterfly: 1 }, coffee: { bubbletea: 2, matcha: 1 } } },
+                    { text: "I work quiet", points: { animal: { cat: 2, owl: 1 }, coffee: { greentea: 2, cappuccino: 1 } } }
+                ]
+            },
+            {
+                question: "What makes you happy?",
+                options: [
+                    { text: "Learning", points: { animal: { owl: 2, fox: 1 }, coffee: { cappuccino: 2, greentea: 1 } } },
+                    { text: "Making people smile", points: { animal: { dog: 2, dolphin: 1 }, coffee: { bubbletea: 2, latte: 1 } } },
+                    { text: "Reaching my goals", points: { animal: { tiger: 2, eagle: 1 }, coffee: { vietnamese: 2, espresso: 1 } } },
+                    { text: "Quiet time alone", points: { animal: { cat: 2, panda: 1 }, coffee: { greentea: 2, matcha: 1 } } }
+                ]
+            },
+            {
+                question: "How do people see you?",
+                options: [
+                    { text: "Kind", points: { animal: { dog: 2, elephant: 1 }, coffee: { latte: 2, cappuccino: 1 } } },
+                    { text: "Smart", points: { animal: { owl: 2, fox: 1 }, coffee: { cappuccino: 2, vietnamese: 1 } } },
+                    { text: "Strong", points: { animal: { tiger: 2, eagle: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Fun", points: { animal: { butterfly: 2, dolphin: 1 }, coffee: { bubbletea: 2, matcha: 1 } } }
+                ]
+            },
+            {
+                question: "What is your energy?",
+                options: [
+                    { text: "Very high - always moving", points: { animal: { tiger: 2, dog: 1 }, coffee: { espresso: 2, vietnamese: 1 } } },
+                    { text: "Medium - balanced", points: { animal: { fox: 2, dolphin: 1 }, coffee: { cappuccino: 2, latte: 1 } } },
+                    { text: "Low - I like slow", points: { animal: { panda: 2, cat: 1 }, coffee: { greentea: 2, matcha: 1 } } },
+                    { text: "Strong when I need it", points: { animal: { eagle: 2, owl: 1 }, coffee: { vietnamese: 2, cappuccino: 1 } } }
+                ]
+            }
+        ];
+
+        const animals = {
+            elephant: {
+                name: "Elephant",
+                emoji: "🐘",
+                traits: "Wise, Loyal, Patient, Kind",
+                description: "You are like an elephant! You are wise and remember important things. You care deeply about your family and friends. You are patient and calm in difficult situations."
+            },
+            tiger: {
+                name: "Tiger",
+                emoji: "🐯",
+                traits: "Brave, Strong, Leader, Confident",
+                description: "You are like a tiger! You are brave and strong. You are not afraid of challenges. You are a natural leader and people respect you."
+            },
+            dolphin: {
+                name: "Dolphin",
+                emoji: "🐬",
+                traits: "Friendly, Smart, Playful, Helpful",
+                description: "You are like a dolphin! You are friendly and love to help others. You are intelligent and can communicate well. You bring joy to people around you."
+            },
+            owl: {
+                name: "Owl",
+                emoji: "🦉",
+                traits: "Intelligent, Wise, Observant, Thoughtful",
+                description: "You are like an owl! You are very intelligent and love learning. You notice things others miss. You think carefully before making decisions."
+            },
+            dog: {
+                name: "Dog",
+                emoji: "🐕",
+                traits: "Loyal, Friendly, Loving, Trustworthy",
+                description: "You are like a dog! You are loyal and always there for your friends. You are warm and loving. People trust you and feel safe around you."
+            },
+            butterfly: {
+                name: "Butterfly",
+                emoji: "🦋",
+                traits: "Creative, Joyful, Adaptable, Beautiful",
+                description: "You are like a butterfly! You bring beauty and joy wherever you go. You are creative and can adapt to changes easily. You inspire others to be positive."
+            },
+            eagle: {
+                name: "Eagle",
+                emoji: "🦅",
+                traits: "Visionary, Focused, Independent, Powerful",
+                description: "You are like an eagle! You have big dreams and clear vision. You are focused on your goals. You are independent and powerful in achieving what you want."
+            },
+            fox: {
+                name: "Fox",
+                emoji: "🦊",
+                traits: "Clever, Adaptable, Quick, Strategic",
+                description: "You are like a fox! You are clever and find smart solutions. You adapt quickly to new situations. You are strategic and think ahead."
+            },
+            cat: {
+                name: "Cat",
+                emoji: "🐱",
+                traits: "Independent, Curious, Calm, Graceful",
+                description: "You are like a cat! You are independent and confident. You are curious and love exploring. You stay calm and graceful under pressure."
+            },
+            panda: {
+                name: "Panda",
+                emoji: "🐼",
+                traits: "Peaceful, Gentle, Balanced, Relaxed",
+                description: "You are like a panda! You are peaceful and gentle. You create harmony around you. You know how to balance work and rest."
+            }
+        };
+
+        const coffees = {
+            espresso: {
+                name: "Espresso",
+                emoji: "☕",
+                traits: "Quick, Intense, Focused, Energetic",
+                description: "Just like an espresso shot, you are quick and powerful! You get things done fast and efficiently. You are focused and direct. You bring strong energy to everything you do."
+            },
+            vietnamese: {
+                name: "Vietnamese Coffee",
+                emoji: "🇻🇳",
+                traits: "Strong, Unique, Bold, Traditional",
+                description: "Like Vietnamese coffee, you are strong and distinctive! You have a unique style that stands out. You are bold in your decisions and proud of your roots. You blend tradition with strength perfectly."
+            },
+            latte: {
+                name: "Latte",
+                emoji: "🥛",
+                traits: "Smooth, Friendly, Balanced, Comforting",
+                description: "Like a smooth latte, you are warm and welcoming! You create a comfortable atmosphere for everyone. You are balanced and easy to work with. People feel good around you."
+            },
+            cappuccino: {
+                name: "Cappuccino",
+                emoji: "☕",
+                traits: "Classic, Reliable, Well-Rounded, Thoughtful",
+                description: "Like a cappuccino, you are classic and dependable! You have the perfect balance of different qualities. You are thoughtful and reliable. People know they can count on you."
+            },
+            greentea: {
+                name: "Green Tea",
+                emoji: "🍵",
+                traits: "Calm, Healthy, Mindful, Peaceful",
+                description: "Like green tea, you are calm and refreshing! You care about health and balance. You are mindful and bring peace to situations. You help others relax and feel better."
+            },
+            bubbletea: {
+                name: "Bubble Tea",
+                emoji: "🧋",
+                traits: "Fun, Sweet, Playful, Social",
+                description: "Like bubble tea, you are fun and full of surprises! You are sweet and playful. You love trying new things and making work enjoyable. You bring joy and excitement to your team."
+            },
+            matcha: {
+                name: "Matcha Latte",
+                emoji: "🍵",
+                traits: "Trendy, Creative, Unique, Energizing",
+                description: "Like matcha, you are modern and creative! You have a unique approach to problems. You are energizing in a gentle way. You blend creativity with productivity beautifully."
+            }
+        };
+
+        let currentQuestion = 0;
+        let answers = [];
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('progress-fill').style.width = 
+                ((currentQuestion + 1) / questions.length * 100) + '%';
+
+            const backBtn = document.getElementById('back-btn');
+            if (currentQuestion === 0 || currentQuestion >= 9) {
+                backBtn.style.display = 'none';
+            } else {
+                backBtn.style.display = 'flex';
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.onclick = () => handleAnswer(option);
+                button.innerHTML = `
+                    <span>${option.text}</span>
+                    <span class="arrow">→</span>
+                `;
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function goBack() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                answers.pop();
+                displayQuestion();
+            }
+        }
+
+        function handleAnswer(option) {
+            answers.push(option);
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function calculateResult() {
+            const animalScores = {};
+            const coffeeScores = {};
+
+            answers.forEach(answer => {
+                Object.entries(answer.points.animal).forEach(([animal, points]) => {
+                    animalScores[animal] = (animalScores[animal] || 0) + points;
+                });
+                Object.entries(answer.points.coffee).forEach(([coffee, points]) => {
+                    coffeeScores[coffee] = (coffeeScores[coffee] || 0) + points;
+                });
+            });
+
+            const topAnimal = Object.entries(animalScores)
+                .sort((a, b) => b[1] - a[1])[0][0];
+            const topCoffee = Object.entries(coffeeScores)
+                .sort((a, b) => b[1] - a[1])[0][0];
+
+            displayResult(animals[topAnimal], coffees[topCoffee]);
+        }
+
+        function displayResult(animal, coffee) {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+
+            document.getElementById('combo-animal').textContent = 'a ' + animal.name;
+            document.getElementById('combo-coffee').textContent = coffee.name;
+
+            document.getElementById('animal-emoji').textContent = animal.emoji;
+            document.getElementById('animal-name').textContent = animal.name;
+            document.getElementById('animal-traits').textContent = animal.traits;
+            document.getElementById('animal-description').textContent = animal.description;
+
+            document.getElementById('coffee-emoji').textContent = coffee.emoji;
+            document.getElementById('coffee-name').textContent = coffee.name;
+            document.getElementById('coffee-traits').textContent = coffee.traits;
+            document.getElementById('coffee-description').textContent = coffee.description;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            displayQuestion();
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>
